@@ -1,0 +1,322 @@
+{
+	"name": "Product UI in Zero Gravity",
+	"slug": "zero-gravity-ui",
+	"version": 1,
+	"description": "Five product screens drift weightlessly in a dark space. The main screen sits in focus at the front; four secondary feature screens float at varying depths behind it, with soft shadows and depth fog selling the void.",
+	"dependencies": [
+		"three"
+	],
+	"authorName": "@ybouane",
+	"authorUrl": "https://x.com/ybouane",
+	"tags": [
+		"three",
+		"3d",
+		"screenshot",
+		"saas",
+		"multi-feature",
+		"space",
+		"calm",
+		"cinematic"
+	],
+	"category": "Premium",
+	"featured": false,
+	"poster": "/images/heroes/zero-gravity-ui.png",
+	"install": {
+		"package": "@crazygl/hero-zero-gravity-ui"
+	},
+	"config": {
+		"managedWidth": true,
+		"innerWidth": 1100,
+		"managedHeight": true,
+		"defaultHeight": 760,
+		"styleInheritance": "none",
+		"usesCanvas": true,
+		"usesWebGL": true,
+		"usesThree": true,
+		"pointerTracking": true,
+		"resizeTracking": true,
+		"interactive": true,
+		"supportsImages": true,
+		"supportsTransparency": true,
+		"supportsFontCustomization": true,
+		"interactivityModes": [
+			"pointer",
+			"none"
+		],
+		"interactivity": "pointer"
+	},
+	"customizer": {
+		"sections": [
+			{
+				"label": "Content",
+				"fields": [
+					{
+						"id": "contentType",
+						"label": "Content Type",
+						"type": "select",
+						"default": "heading",
+						"options": [
+							{
+								"label": "Heading",
+								"value": "heading"
+							},
+							{
+								"label": "Two Columns",
+								"value": "two-columns"
+							},
+							{
+								"label": "Custom",
+								"value": "custom"
+							}
+						]
+					},
+					{
+						"id": "heading",
+						"label": "Heading",
+						"type": "text",
+						"default": "Built to flow.",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					},
+					{
+						"id": "subheading",
+						"label": "Subheading",
+						"type": "textarea",
+						"default": "Five screens, one product, zero friction.",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					},
+					{
+						"id": "column1",
+						"label": "Column 1",
+						"type": "node",
+						"default": "<h2>Built to flow.</h2><p>Dashboards, builders, reports \u2014 drifting in formation.</p>",
+						"showWhen": {
+							"contentType": "two-columns"
+						}
+					},
+					{
+						"id": "column2",
+						"label": "Column 2",
+						"type": "node",
+						"default": "<h2>Zero friction.</h2><p>Every feature, weightless.</p>",
+						"showWhen": {
+							"contentType": "two-columns"
+						}
+					},
+					{
+						"id": "content",
+						"label": "Content",
+						"type": "node",
+						"default": "<h1>Built to flow.</h1>",
+						"showWhen": {
+							"contentType": "custom"
+						}
+					}
+				]
+			},
+			{
+				"label": "Screens",
+				"fields": [
+					{
+						"id": "screenshot1",
+						"label": "Screenshot 1 (main / front)",
+						"type": "media",
+						"default": "https://crazygl.com/samples/screenshot-dashboard-dark.avif",
+						"description": "The hero screen, anchored in front and brighter than the rest."
+					},
+					{
+						"id": "screenshot2",
+						"label": "Screenshot 2",
+						"type": "media",
+						"default": "https://crazygl.com/samples/screenshot-dashboard-dark-2.avif"
+					},
+					{
+						"id": "screenshot3",
+						"label": "Screenshot 3",
+						"type": "media",
+						"default": "https://crazygl.com/samples/screenshot-video-editor-dark.avif"
+					},
+					{
+						"id": "screenshot4",
+						"label": "Screenshot 4",
+						"type": "media",
+						"default": "https://crazygl.com/samples/screenshot-dashboard-light.avif"
+					},
+					{
+						"id": "screenshot5",
+						"label": "Screenshot 5",
+						"type": "media",
+						"default": "https://crazygl.com/samples/screenshot-video-editor-light.avif"
+					},
+					{
+						"id": "mainEmissive",
+						"label": "Main screen emissive",
+						"type": "slider",
+						"default": 0.7,
+						"min": 0,
+						"max": 1.5,
+						"step": 0.05,
+						"description": "Emissive boost on the main (front) screen."
+					},
+					{
+						"id": "secondaryEmissive",
+						"label": "Secondary screens emissive",
+						"type": "slider",
+						"default": 0.5,
+						"min": 0,
+						"max": 1.0,
+						"step": 0.05,
+						"description": "Emissive on secondary (back) screens \u2014 kept lower so the main reads brighter."
+					},
+					{
+						"id": "mainScale",
+						"label": "Main screen scale",
+						"type": "slider",
+						"default": 1.3,
+						"min": 0.5,
+						"max": 2.0,
+						"step": 0.05,
+						"description": "Size multiplier for the main screen."
+					},
+					{
+						"id": "secondaryScale",
+						"label": "Secondary screens scale",
+						"type": "slider",
+						"default": 0.85,
+						"min": 0.4,
+						"max": 1.2,
+						"step": 0.05
+					},
+					{
+						"id": "secondarySpread",
+						"label": "Secondary screens spread",
+						"type": "slider",
+						"default": 1.0,
+						"min": 0.5,
+						"max": 2.5,
+						"step": 0.05,
+						"description": "How far the secondary screens spread out from the main screen. 1.0 = default layout, lower = tighter cluster, higher = wider arrangement."
+					}
+				]
+			},
+			{
+				"label": "Group",
+				"fields": [
+					{
+						"id": "groupOffsetX",
+						"label": "Group offset X",
+						"type": "slider",
+						"default": 0,
+						"min": -2,
+						"max": 2,
+						"step": 0.05,
+						"unit": "world"
+					},
+					{
+						"id": "groupOffsetY",
+						"label": "Group offset Y",
+						"type": "slider",
+						"default": 0,
+						"min": -1.5,
+						"max": 1.5,
+						"step": 0.05,
+						"unit": "world"
+					}
+				]
+			},
+			{
+				"label": "Motion",
+				"fields": [
+					{
+						"id": "parallaxStrength",
+						"label": "Cursor orbit strength",
+						"type": "slider",
+						"default": 0.55,
+						"min": 0,
+						"max": 1,
+						"step": 0.02,
+						"description": "How much the camera orbits with the pointer."
+					},
+					{
+						"id": "breathingStrength",
+						"label": "Breathing motion",
+						"type": "slider",
+						"default": 0.74,
+						"min": 0,
+						"max": 1,
+						"step": 0.02,
+						"description": "Subtle independent floating motion on each screen."
+					}
+				]
+			},
+			{
+				"label": "Atmosphere",
+				"fields": [
+					{
+						"id": "fogDensity",
+						"label": "Fog density",
+						"type": "slider",
+						"default": 0.035,
+						"min": 0,
+						"max": 0.18,
+						"step": 0.005,
+						"description": "Exponential depth fog. Higher values fade the back screens into the void."
+					},
+					{
+						"id": "fogColor",
+						"label": "Fog color",
+						"type": "color",
+						"default": "#02040c"
+					},
+					{
+						"id": "bloomColor",
+						"label": "Bloom color",
+						"type": "color",
+						"default": "#6ab2ff",
+						"description": "Soft chromatic bloom plane behind the main screen."
+					},
+					{
+						"id": "bloomStrength",
+						"label": "Bloom strength",
+						"type": "slider",
+						"default": 0.34,
+						"min": 0,
+						"max": 1,
+						"step": 0.02
+					},
+					{
+						"id": "ambientParticles",
+						"label": "Ambient particles",
+						"type": "slider",
+						"default": 145,
+						"min": 0,
+						"max": 200,
+						"step": 5,
+						"description": "Far drifting particles. 0 to disable."
+					},
+					{
+						"id": "bgEdge",
+						"label": "Background edge",
+						"type": "color",
+						"default": "#02040c"
+					},
+					{
+						"id": "bgCenter",
+						"label": "Background center",
+						"type": "color",
+						"default": "#080c20"
+					},
+					{
+						"id": "transparentBackground",
+						"label": "Transparent background",
+						"type": "toggle",
+						"default": false
+					}
+				]
+			}
+		]
+	}
+}
